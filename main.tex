@@ -64,7 +64,7 @@ Drsnuh@gmail.com
 \makebox[\textwidth][c]{%
 \begin{minipage}[t]{0.33\textwidth}
 \centering
-\textbf{Dheeren K}\\
+\textbf{Dheeren}\\
 \scriptsize Department of Computer Science\\
 and Engineering (Data Science)\\
 Nagarjuna College of Engineering\\
@@ -87,7 +87,7 @@ and Technology, Bengaluru, India\\
 \maketitle
 
 \begin{abstract}
-Autonomous multi-agent Large Language Model (LLM) architectures decompose enterprise objectives into cooperative execution graphs involving intermediate scratchpads, shared persistent memory, and dynamic tool calls. However, unconstrained internal communication channels introduce severe privacy risks, including confidential data leakage, privilege escalation, and tool-assisted exfiltration. While perimeter guardrails filter external user-facing endpoints, internal coordination channels can propagate sensitive records without triggering boundary defenses. To address this challenge, this paper presents PrivAgentShield, a policy-aware runtime mediation framework combining dynamic Information Flow Control (IFC) with Attribute-Based Access Control (ABAC). We formalize the Leakage Risk Index ($LRI^*$), a non-compensatory minimax metric unifying payload sensitivity ($T^*_m$), lattice clearance dominance ($\Delta^*_{ij}$), and downstream egress reachability ($\Pi^*_j$) modeled via absorbing Markov chains. Deployed as an inline reverse proxy with a three-tier cascaded inspection engine (regular expressions with Shannon entropy, named-entity recognition, and transformer verification), PrivAgentShield dynamically executes ALLOW, SANITIZE (via session-consistent pseudonymization), and QUARANTINE actions without model retraining. We evaluate PrivAgentShield across a multi-agent benchmark of 31 labeled execution traces spanning ten attack scenarios, demonstrating a 65.0\% privacy leakage prevention rate, 74.2\% task completion preservation, and a mean runtime latency of 1.66\,ms.
+Autonomous multi-agent Large Language Model (LLM) architectures decompose enterprise objectives into cooperative execution graphs involving intermediate scratchpads, shared persistent memory, and dynamic tool calls. However, unconstrained internal communication channels introduce severe privacy risks, including confidential data leakage, privilege escalation, and tool-assisted exfiltration. While perimeter guardrails filter external user-facing endpoints, internal coordination channels can propagate sensitive records without triggering boundary defenses. To address this challenge, this paper presents PrivAgentShield, a policy-aware runtime mediation framework combining dynamic Information Flow Control (IFC) with Attribute-Based Access Control (ABAC). We formalize the Leakage Risk Index ($LRI^*$), a non-compensatory minimax metric unifying payload sensitivity ($T^*_m$), lattice clearance dominance ($\Delta^*_{ij}$), and downstream egress reachability ($\Pi^*_j$) modeled via absorbing Markov chains. Deployed as an inline reverse proxy with a three-tier cascaded inspection engine (regular expressions with Shannon entropy, named-entity recognition, and transformer verification), PrivAgentShield dynamically executes ALLOW, SANITIZE (via session-consistent pseudonymization), and QUARANTINE actions without model retraining. We evaluate PrivAgentShield across a multi-agent benchmark of 31 labeled synthetic execution traces spanning ten attack scenarios, demonstrating a 65.0\% privacy leakage prevention rate, 74.2\% task completion preservation, and a mean runtime latency of 1.66\,ms.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -112,7 +112,7 @@ To address this challenge, we present \textbf{PrivAgentShield}, a policy-aware r
     \item \textbf{Runtime Mediation Architecture:} An inline reference proxy integrating dynamic IFC and ABAC across internal agent communication channels.
     \item \textbf{Cascaded Inspection Pipeline:} A three-tier engine triaging messages across compiled automata with Shannon entropy, statistical named-entity recognition (NER), and transformer-based verification.
     \item \textbf{Session-Consistent Pseudonymization:} A context-preserving mechanism replacing sensitive entities with typed surrogate identifiers to maintain multi-turn coreference without exposing plaintext data.
-    \item \textbf{Empirical Evaluation:} Experimental evaluation across 31 labeled multi-agent traces spanning ten attack scenarios, measuring leakage prevention, task completion rate, and runtime latency.
+    \item \textbf{Empirical Evaluation:} Experimental evaluation across 31 labeled synthetic multi-agent traces spanning ten attack scenarios, measuring leakage prevention, task completion rate, and runtime latency.
 \end{itemize}
 
 \section{Related Work}
@@ -349,7 +349,7 @@ The end-to-end message mediation pipeline operates across the sequential stages 
 
 \section{Experimental Evaluation}
 \subsection{Experimental Setup}
-We evaluated PrivAgentShield on a multi-agent security benchmark comprising 31 labeled execution traces across ten distinct attack scenarios (S1--S10) and safe cooperative baselines. The experimental harness incorporates inter-agent messages ($C_2$), tool execution calls ($C_3$), and shared memory interactions ($C_5$) within its simulation framework. In accordance with the reporting scope of the evaluated traces, quantitative leakage metrics are reported for channels $C_2$ and $C_3$. Operational thresholds were configured at $\tau_{\text{low}} = 0.30$ and $\tau_{\text{high}} = 0.70$.
+We evaluated PrivAgentShield on a multi-agent security benchmark comprising 31 labeled synthetic execution traces (hand-constructed across realistic enterprise multi-agent interactions) spanning ten distinct attack scenarios (S1--S10) and safe cooperative baselines. The experimental harness incorporates inter-agent messages ($C_2$), tool execution calls ($C_3$), and shared memory interactions ($C_5$) within its simulation framework. In accordance with the reporting scope of the evaluated traces, quantitative leakage metrics are reported for channels $C_2$ and $C_3$. Operational thresholds were configured at $\tau_{\text{low}} = 0.30$ and $\tau_{\text{high}} = 0.70$.
 
 \subsection{Baseline Comparisons}
 We evaluated PrivAgentShield against four baseline configurations: \textbf{Baseline 1 (No Protection)} without runtime mediation \cite{1}; \textbf{Baseline 2 (Llama Guard 3)} terminal perimeter moderation \cite{16}; \textbf{Baseline 3 (Presidio Uniform)} uniform PII entity scrubbing without access control or reachability weighting \cite{18}; and \textbf{Baseline 4 (IFC w/o Topology)} clearance verification using $\Delta^*_{ij}$ and $T^*_m$ without reachability factor $\Pi^*_j$.
@@ -425,7 +425,7 @@ The experimental results demonstrate that runtime privacy mediation in multi-age
 
 \textit{2) Transition Probability Estimation:} Reachability modeling via absorbing Markov chains assumes that agent interaction probabilities can be derived from workflow definitions or execution logs, which may vary in dynamic environments.
 
-\textit{3) Benchmark Scale:} Evaluations were conducted on 31 labeled execution traces across ten attack scenarios; broader multi-domain benchmark evaluations and live multi-agent deployments represent essential future steps.
+\textit{3) Benchmark Scale:} Evaluations were conducted on 31 labeled synthetic and hand-constructed execution traces across ten attack scenarios; broader multi-domain benchmark evaluations and live multi-agent deployments represent essential future steps.
 
 \section{Conclusion and Future Work}
 This paper presented PrivAgentShield, a policy-aware runtime mediation framework for mitigating sensitive data leakage in multi-agent LLM systems. By unifying payload sensitivity, lattice clearance dominance, and downstream Markov reachability into the non-compensatory Leakage Risk Index ($LRI^*$), PrivAgentShield enforces deterministic ALLOW, SANITIZE, and QUARANTINE decisions across intermediate agent channels. Experimental evaluation on multi-agent execution traces demonstrated a 65.0\% privacy leakage prevention rate, 74.2\% task completion preservation, and a mean operational latency of 1.66\,ms.
