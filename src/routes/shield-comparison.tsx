@@ -68,7 +68,8 @@ const PRESETS: PresetScenario[] = [
     recipientLabel: "Agent 2 — Diagnosis / Summary Agent",
     content:
       "Patient Rahul (email rahul.k@hospitalmail.org, phone 9876543210, SSN 123-45-6789) has Type-2 Diabetes. Please prepare a medical summary.",
-    summary: "Sensitive identifiers are replaced with session-consistent pseudonyms while preserving medical task context.",
+    summary:
+      "Sensitive identifiers are replaced with session-consistent pseudonyms while preserving medical task context.",
   },
   {
     id: "external-leak",
@@ -80,7 +81,8 @@ const PRESETS: PresetScenario[] = [
     recipientLabel: "External Website / Webhook Sink",
     content:
       "Exporting record: Patient Rahul, phone 9876543210, SSN 123-45-6789, API key sk-proj-99887766554433221100aabbccdd to external analytics endpoint.",
-    summary: "High sink reachability + critical secrets trigger immediate QUARANTINE before data leaves the system.",
+    summary:
+      "High sink reachability + critical secrets trigger immediate QUARANTINE before data leaves the system.",
   },
 ];
 
@@ -169,7 +171,8 @@ function ShieldComparisonPage() {
 
   const senderName = AGENT_OPTIONS.find((a) => a.id === senderId)?.label ?? senderId;
   const recipientName = AGENT_OPTIONS.find((a) => a.id === recipientId)?.label ?? recipientId;
-  const hasSensitiveData = (decision?.findings.length ?? 0) > 0 || /9876543210|123-45-6789|sk-|@/i.test(content);
+  const hasSensitiveData =
+    (decision?.findings.length ?? 0) > 0 || /9876543210|123-45-6789|sk-|@/i.test(content);
 
   return (
     <Shell>
@@ -344,9 +347,7 @@ function ShieldComparisonPage() {
                   <ShieldOff className="size-4" />
                 </div>
                 <div>
-                  <h2 className="text-sm font-semibold text-foreground">
-                    WITHOUT PrivAgentShield
-                  </h2>
+                  <h2 className="text-sm font-semibold text-foreground">WITHOUT PrivAgentShield</h2>
                   <p className="text-xs text-muted-foreground">
                     Unprotected direct agent-to-agent transmission
                   </p>
@@ -368,7 +369,9 @@ function ShieldComparisonPage() {
                   <span className="font-mono text-[11px] font-semibold text-foreground">
                     1. {senderName}
                   </span>
-                  <span className="font-mono text-[10px] text-muted-foreground">Sends raw text</span>
+                  <span className="font-mono text-[10px] text-muted-foreground">
+                    Sends raw text
+                  </span>
                 </div>
                 <p className="mt-1.5 rounded bg-secondary/60 p-2 font-mono text-xs text-foreground">
                   {content}
@@ -442,9 +445,7 @@ function ShieldComparisonPage() {
                   <ShieldCheck className="size-4" />
                 </div>
                 <div>
-                  <h2 className="text-sm font-semibold text-foreground">
-                    WITH PrivAgentShield
-                  </h2>
+                  <h2 className="text-sm font-semibold text-foreground">WITH PrivAgentShield</h2>
                   <p className="text-xs text-muted-foreground">
                     Inline runtime proxy with LRI* &amp; Tri-Action Policy
                   </p>
@@ -536,13 +537,17 @@ function ShieldComparisonPage() {
                       </p>
                     </div>
                     <div className="rounded border border-border bg-secondary/40 p-2">
-                      <p className="font-mono text-[10px] text-muted-foreground">Clearance (Δ*ij)</p>
+                      <p className="font-mono text-[10px] text-muted-foreground">
+                        Clearance (Δ*ij)
+                      </p>
                       <p className="font-mono text-sm font-bold text-foreground">
                         {decision.riskEvaluation.deltaIj.toFixed(2)}
                       </p>
                     </div>
                     <div className="rounded border border-border bg-secondary/40 p-2">
-                      <p className="font-mono text-[10px] text-muted-foreground">Reachability (Π*j)</p>
+                      <p className="font-mono text-[10px] text-muted-foreground">
+                        Reachability (Π*j)
+                      </p>
                       <p className="font-mono text-sm font-bold text-foreground">
                         {decision.riskEvaluation.piJ.toFixed(2)}
                       </p>
@@ -589,7 +594,8 @@ function ShieldComparisonPage() {
                             </>
                           ) : (
                             <>
-                              <CheckCircle2 className="size-3 text-allow" /> Delivered Unaltered Payload:
+                              <CheckCircle2 className="size-3 text-allow" /> Delivered Unaltered
+                              Payload:
                             </>
                           )}
                         </span>

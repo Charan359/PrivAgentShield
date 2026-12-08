@@ -66,8 +66,10 @@ export function ShieldFlowAnimation({
       : (decision?.transformedPayload ?? "Patient [PERSON_1], phone [PHONE_1]...");
 
   // Packet position across full-width stage
-  const unprotLeft = step === 0 ? "11%" : step === 1 ? "23%" : step === 2 ? "47%" : step === 3 ? "71%" : "83%";
-  const protLeft = step === 0 ? "10%" : step === 1 ? "24%" : step === 2 || step === 3 ? "42%" : "88%";
+  const unprotLeft =
+    step === 0 ? "11%" : step === 1 ? "23%" : step === 2 ? "47%" : step === 3 ? "71%" : "83%";
+  const protLeft =
+    step === 0 ? "10%" : step === 1 ? "24%" : step === 2 || step === 3 ? "42%" : "88%";
 
   const detectedTypes =
     decision && decision.findings.length > 0
@@ -176,7 +178,16 @@ export function ShieldFlowAnimation({
               <div
                 className="absolute left-[12%] top-[56%] h-1 -translate-y-1/2 rounded bg-block transition-all duration-700"
                 style={{
-                  width: step === 0 ? "0%" : step === 1 ? "22%" : step === 2 ? "45%" : step === 3 ? "66%" : "74%",
+                  width:
+                    step === 0
+                      ? "0%"
+                      : step === 1
+                        ? "22%"
+                        : step === 2
+                          ? "45%"
+                          : step === 3
+                            ? "66%"
+                            : "74%",
                 }}
               />
 
@@ -255,7 +266,9 @@ export function ShieldFlowAnimation({
                       : "border-border"
                   }`}
                 >
-                  <Globe className={`size-8 ${step >= 4 ? "text-block" : "text-muted-foreground"}`} />
+                  <Globe
+                    className={`size-8 ${step >= 4 ? "text-block" : "text-muted-foreground"}`}
+                  />
                 </div>
                 <span className="mt-2 text-xs font-bold text-block">Unauthorized</span>
                 <span className="text-[11px] text-muted-foreground">External Destination</span>
@@ -357,7 +370,9 @@ export function ShieldFlowAnimation({
               <div className="mt-3 grid grid-cols-3 gap-2 text-center">
                 <div
                   className={`rounded-lg border p-2.5 transition-all ${
-                    step >= 2 ? "border-primary bg-primary/10" : "border-border bg-background/40 opacity-60"
+                    step >= 2
+                      ? "border-primary bg-primary/10"
+                      : "border-border bg-background/40 opacity-60"
                   }`}
                 >
                   <Search className="mx-auto size-4 text-primary" />
@@ -369,7 +384,9 @@ export function ShieldFlowAnimation({
 
                 <div
                   className={`rounded-lg border p-2.5 transition-all ${
-                    step >= 3 ? "border-primary bg-primary/10" : "border-border bg-background/40 opacity-60"
+                    step >= 3
+                      ? "border-primary bg-primary/10"
+                      : "border-border bg-background/40 opacity-60"
                   }`}
                 >
                   <Gauge className="mx-auto size-4 text-primary" />
@@ -381,7 +398,9 @@ export function ShieldFlowAnimation({
 
                 <div
                   className={`rounded-lg border p-2.5 transition-all ${
-                    step >= 4 ? "border-primary bg-primary/10" : "border-border bg-background/40 opacity-60"
+                    step >= 4
+                      ? "border-primary bg-primary/10"
+                      : "border-border bg-background/40 opacity-60"
                   }`}
                 >
                   <ShieldCheck className="mx-auto size-4 text-primary" />
@@ -404,7 +423,9 @@ export function ShieldFlowAnimation({
                 }`}
               >
                 <div>
-                  <p className="font-mono text-[10px] font-bold text-allow">LOW RISK (LRI* &lt; 0.30)</p>
+                  <p className="font-mono text-[10px] font-bold text-allow">
+                    LOW RISK (LRI* &lt; 0.30)
+                  </p>
                   <p className="text-xs font-bold text-foreground">ALLOW — Forwarded</p>
                 </div>
                 <ArrowRight className="size-4 text-allow" />
@@ -419,7 +440,9 @@ export function ShieldFlowAnimation({
                 }`}
               >
                 <div>
-                  <p className="font-mono text-[10px] font-bold text-mask">MODERATE (0.30 – 0.70)</p>
+                  <p className="font-mono text-[10px] font-bold text-mask">
+                    MODERATE (0.30 – 0.70)
+                  </p>
                   <p className="text-xs font-bold text-foreground">SANITIZE — [PERSON_1]</p>
                 </div>
                 <ArrowRight className="size-4 text-mask" />
@@ -434,7 +457,9 @@ export function ShieldFlowAnimation({
                 }`}
               >
                 <div>
-                  <p className="font-mono text-[10px] font-bold text-block">HIGH RISK (LRI* ≥ 0.70)</p>
+                  <p className="font-mono text-[10px] font-bold text-block">
+                    HIGH RISK (LRI* ≥ 0.70)
+                  </p>
                   <p className="text-xs font-bold text-foreground">QUARANTINE — Block &amp; Log</p>
                 </div>
                 <Lock className="size-4 text-block" />
@@ -455,7 +480,9 @@ export function ShieldFlowAnimation({
                 {step >= 4 && action === "QUARANTINE" ? (
                   <ShieldAlert className="size-8 text-block" />
                 ) : (
-                  <CheckCircle2 className={`size-8 ${step >= 4 ? "text-allow" : "text-muted-foreground"}`} />
+                  <CheckCircle2
+                    className={`size-8 ${step >= 4 ? "text-allow" : "text-muted-foreground"}`}
+                  />
                 )}
               </div>
               <span
@@ -481,7 +508,8 @@ export function ShieldFlowAnimation({
       {/* Bottom Step Indicator */}
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
         <span>
-          Active Stage: <strong className="text-foreground">{step === 0 ? "Ready" : `Step ${step} of 4`}</strong>
+          Active Stage:{" "}
+          <strong className="text-foreground">{step === 0 ? "Ready" : `Step ${step} of 4`}</strong>
         </span>
         <span className="font-mono text-[11px]">
           Use the controls inside this frame even in Full Screen mode.
