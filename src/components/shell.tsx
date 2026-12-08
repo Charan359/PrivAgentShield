@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { useState } from "react";
 import {
   Activity,
+  ArrowLeftRight,
   BadgeCheck,
   BookOpenCheck,
   FlaskConical,
@@ -21,6 +22,7 @@ import { DATA_MODE } from "@/data/mock";
 
 const nav = [
   { to: "/", label: "Overview", icon: LayoutDashboard },
+  { to: "/shield-comparison", label: "With vs. Without Shield", icon: ArrowLeftRight },
   { to: "/payload-inspector", label: "Payload Inspector", icon: ScanSearch },
   { to: "/simulator", label: "Simulator", icon: FlaskConical },
   { to: "/topology", label: "Topology Graph", icon: Activity },

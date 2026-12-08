@@ -27,6 +27,7 @@ import { Route as ResearchEvalRouteImport } from './routes/research-eval'
 import { Route as RiskRouteImport } from './routes/risk'
 import { Route as SensitivityConfigRouteImport } from './routes/sensitivity-config'
 import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as ShieldComparisonRouteImport } from './routes/shield-comparison'
 import { Route as SimulatorRouteImport } from './routes/simulator'
 import { Route as StatusRouteImport } from './routes/status'
 import { Route as TopologyRouteImport } from './routes/topology'
@@ -121,6 +122,11 @@ const SettingsRoute = SettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ShieldComparisonRoute = ShieldComparisonRouteImport.update({
+  id: '/shield-comparison',
+  path: '/shield-comparison',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SimulatorRoute = SimulatorRouteImport.update({
   id: '/simulator',
   path: '/simulator',
@@ -156,6 +162,7 @@ export interface FileRoutesByFullPath {
   '/risk': typeof RiskRoute
   '/sensitivity-config': typeof SensitivityConfigRoute
   '/settings': typeof SettingsRoute
+  '/shield-comparison': typeof ShieldComparisonRoute
   '/simulator': typeof SimulatorRoute
   '/status': typeof StatusRoute
   '/topology': typeof TopologyRoute
@@ -179,6 +186,7 @@ export interface FileRoutesByTo {
   '/risk': typeof RiskRoute
   '/sensitivity-config': typeof SensitivityConfigRoute
   '/settings': typeof SettingsRoute
+  '/shield-comparison': typeof ShieldComparisonRoute
   '/simulator': typeof SimulatorRoute
   '/status': typeof StatusRoute
   '/topology': typeof TopologyRoute
@@ -203,6 +211,7 @@ export interface FileRoutesById {
   '/risk': typeof RiskRoute
   '/sensitivity-config': typeof SensitivityConfigRoute
   '/settings': typeof SettingsRoute
+  '/shield-comparison': typeof ShieldComparisonRoute
   '/simulator': typeof SimulatorRoute
   '/status': typeof StatusRoute
   '/topology': typeof TopologyRoute
@@ -228,6 +237,7 @@ export interface FileRouteTypes {
     | '/risk'
     | '/sensitivity-config'
     | '/settings'
+    | '/shield-comparison'
     | '/simulator'
     | '/status'
     | '/topology'
@@ -251,6 +261,7 @@ export interface FileRouteTypes {
     | '/risk'
     | '/sensitivity-config'
     | '/settings'
+    | '/shield-comparison'
     | '/simulator'
     | '/status'
     | '/topology'
@@ -274,6 +285,7 @@ export interface FileRouteTypes {
     | '/risk'
     | '/sensitivity-config'
     | '/settings'
+    | '/shield-comparison'
     | '/simulator'
     | '/status'
     | '/topology'
@@ -298,6 +310,7 @@ export interface RootRouteChildren {
   RiskRoute: typeof RiskRoute
   SensitivityConfigRoute: typeof SensitivityConfigRoute
   SettingsRoute: typeof SettingsRoute
+  ShieldComparisonRoute: typeof ShieldComparisonRoute
   SimulatorRoute: typeof SimulatorRoute
   StatusRoute: typeof StatusRoute
   TopologyRoute: typeof TopologyRoute
@@ -431,6 +444,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/shield-comparison': {
+      id: '/shield-comparison'
+      path: '/shield-comparison'
+      fullPath: '/shield-comparison'
+      preLoaderRoute: typeof ShieldComparisonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/simulator': {
       id: '/simulator'
       path: '/simulator'
@@ -474,6 +494,7 @@ const rootRouteChildren: RootRouteChildren = {
   RiskRoute: RiskRoute,
   SensitivityConfigRoute: SensitivityConfigRoute,
   SettingsRoute: SettingsRoute,
+  ShieldComparisonRoute: ShieldComparisonRoute,
   SimulatorRoute: SimulatorRoute,
   StatusRoute: StatusRoute,
   TopologyRoute: TopologyRoute,
